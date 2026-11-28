@@ -1346,6 +1346,434 @@ button {
 }
 
 /* ================================
+   V2 ADDITIONS — NEW COMPONENTS
+================================ */
+
+/* Scroll progress bar */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--purple));
+  z-index: 60;
+  transition: width 0.08s linear;
+}
+
+/* Keyboard focus */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.nav-links a.active {
+  color: var(--accent);
+}
+
+/* Terminal table keeps its column spacing */
+
+.out {
+  white-space: pre;
+}
+
+code {
+  font: 500 0.92em "JetBrains Mono", monospace;
+  color: #8ee4ba;
+  background: rgba(94, 234, 212, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Keep chips / filter buttons compact in every browser */
+
+.chips,
+.project-tags {
+  align-items: flex-start;
+}
+
+.filter {
+  line-height: 1.4;
+}
+
+/* Hero extras */
+
+.hero-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.hero-badges span {
+  font: 500 10px "JetBrains Mono", monospace;
+  color: #8fa0b6;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.quick-stats {
+  margin-top: 40px;
+}
+
+/* About — snapshot cards */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 70px;
+}
+
+.info-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(12, 19, 32, 0.7);
+  transition: 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(94, 234, 212, 0.25);
+}
+
+.info-label {
+  display: inline-block;
+  font: 600 9px "JetBrains Mono", monospace;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.info-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  font-size: 11.5px;
+  color: #7e8ca1;
+  line-height: 1.75;
+}
+
+/* Projects — extra layout + detail */
+
+.project-wide {
+  grid-column: span 2;
+}
+
+.projects-grid {
+  grid-auto-flow: dense;
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card .project-links {
+  margin-top: auto;
+}
+
+.project-points {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 4px;
+  padding: 0;
+}
+
+.project-points li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8b9ab0;
+}
+
+.project-points li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.project-featured .project-points,
+.project-wide .project-points {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+}
+
+.project-note {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px dashed rgba(94, 234, 212, 0.24);
+  border-radius: 8px;
+  background: rgba(94, 234, 212, 0.03);
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: #8fa0b6;
+}
+
+.project-note b {
+  display: block;
+  margin-bottom: 3px;
+  font: 600 8.5px "JetBrains Mono", monospace;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.project-card .project-tags {
+  margin-top: 16px;
+}
+
+.visual-badges {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+.visual-badges span {
+  font: 600 7px "JetBrains Mono", monospace;
+  letter-spacing: 0.5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  color: #9cc9ff;
+  background: rgba(96, 165, 250, 0.07);
+}
+
+.visual-badges .k8s-badge {
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #c4b5fd;
+  background: rgba(167, 139, 250, 0.08);
+}
+
+/* SteganoVault visual */
+
+.stego-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(167, 139, 250, 0.14),
+      transparent 52%
+    ),
+    #080e18;
+}
+
+.stego-file {
+  font: 700 9px "JetBrains Mono", monospace;
+  color: #9ab0c8;
+  padding: 13px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.stego-lock {
+  font-size: 32px;
+  filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.55));
+  animation: dockerFloat 4s ease-in-out infinite;
+}
+
+.stego-types {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  gap: 5px;
+}
+
+.stego-types span {
+  font: 600 7px "JetBrains Mono", monospace;
+  color: #6f7f96;
+  border: 1px solid var(--line);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* S3 visual needs flex centring (was missing) */
+
+.s3-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pipeline-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card.solo {
+  grid-column: span 2;
+}
+
+/* Experience — richer timeline */
+
+.timeline-content ul {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  max-width: 720px;
+}
+
+.timeline-content li {
+  position: relative;
+  padding-left: 16px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+  color: #758399;
+}
+
+.timeline-content li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.timeline-item.current .timeline-dot {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 5px rgba(94, 234, 212, 0.1),
+    0 0 18px rgba(94, 234, 212, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.timeline-item.current .timeline-date {
+  color: var(--accent);
+}
+
+.badge-current {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.06);
+  color: #9ce8b3;
+  font: 600 8px "JetBrains Mono", monospace;
+  letter-spacing: 1px;
+}
+
+.chips.achievements span {
+  color: #c9b36a;
+  border-color: rgba(201, 179, 106, 0.22);
+  background: rgba(201, 179, 106, 0.04);
+}
+
+/* Approach / principles */
+
+.approach-section {
+  padding-top: 80px;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.principle-card {
+  position: relative;
+  padding: 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(14, 23, 40, 0.85),
+      rgba(9, 15, 26, 0.85)
+    );
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.principle-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--purple));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.principle-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(94, 234, 212, 0.22);
+}
+
+.principle-card:hover::after {
+  transform: scaleX(1);
+}
+
+.principle-no {
+  display: block;
+  font: 700 24px "JetBrains Mono", monospace;
+  color: rgba(94, 234, 212, 0.28);
+  margin-bottom: 12px;
+}
+
+.principle-card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.principle-card p {
+  font-size: 11px;
+  line-height: 1.75;
+  color: #7e8ca1;
+}
+
+/* Writing + contact extras */
+
+.writing-topics {
+  margin-top: 18px;
+}
+
+.contact-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.contact-meta span {
+  font: 500 10px "JetBrains Mono", monospace;
+  color: #8fa0b6;
+  border: 1px solid var(--line);
+  padding: 6px 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ================================
    TABLET
 ================================ */
 
@@ -1671,6 +2099,78 @@ button {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ================================
+   V2 ADDITIONS — RESPONSIVE
+================================ */
+
+@media (max-width: 950px) {
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    margin-top: 45px;
+  }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-wide,
+  .project-card.solo {
+    grid-column: auto;
+  }
+
+  .project-featured .project-points,
+  .project-wide .project-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-badges span {
+    font-size: 9px;
+  }
+
+  .status-pill {
+    font-size: 9px;
+    line-height: 1.5;
+    border-radius: 14px;
+  }
+
+  .badge-current {
+    margin-left: 6px;
+  }
+
+  .visual-badges {
+    top: 7px;
+    right: 7px;
+  }
+
+  .stego-file {
+    padding: 10px 8px;
+  }
+
+  .contact-meta span {
+    font-size: 9px;
+  }
+
+  .terminal-body {
+    font-size: 9px;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .stego-types {
+    display: none;
   }
 }
 
